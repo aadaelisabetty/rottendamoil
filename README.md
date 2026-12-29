@@ -18,8 +18,10 @@ graph TD
     C --> F[KPI Mittaristot]
     C --> G[Trendikaaviot]
 ```
-#
-#Bounding box & websockets = valikoitui koska olisi liian hidasta ja kuormittavaa ladata livelaivaliikenne kaikkialta. Aisstream.io rajapinta on hyvä kun isnne voi lähettää bounding box koordinaatit, eli pakotan suodattimen datalle jo palvelimen päässä. Suojaan omaa konettani ja sen prosessoreita näin. asynciolla sitten ylläpidän yhteydet jotta reaaliaikaisuus on mahdollista
-#GEOspatial: Folium ja streamlit-folium= Pelkät leveys ja pituuspiirit näyttää tyhjältä ja siksi folium + se hyödyntää leaflet.js kirjastoa joka mahdollistaa dynaamisten GIS karttojen luonnon pelkällä Pythonilla. Laivojen sijainnit ja niiden about lasketun öljylastin suoraan karttamerkkeihin joka tekee datasta heti tulkittavaa.
-#datan laskenta ja prosessointi pandasilla JSON paikkatietovirta on hidasta käsitellä pelkällä Pythonin silmukoiden avulta. Pandas dataFramet mahdollistavat vektoroidut laskutoimitukset, jolloin voi yhdistää sijaintidatan ja laivojen staattiset tiedot ja sit yhdistetään se arvioidun syväyksen ja kapasiteetin perusteella.  
-#Squlite3 historian vuoksi kun pelkkä karttanäkymä ei säilytä tietoa. Pyhtonissa on sisäänrakennettuna sqlite 3 iisin lokaalin anlytiikkatietokannan, se tallentaa sataman kokonaistilanteen ja vertaa sitten historialliseen keskiarvoon ilman ulkoista tietokantapalvelinta 
+
+## Teknologiavalinnat
+
+* **Bounding box, WebSockets ja `asyncio`:** Koko globaalin live-laivaliikenteen lataaminen olisi hidasta ja kuormittavaa. Aisstream.io-rajapintaan voidaan lähettää bounding box -koordinaatit, jolloin data suodatetaan jo palvelimen päässä. `asyncio` ylläpitää reaaliaikaista WebSocket-yhteyttä tehokkaasti.
+* **Geospatial-visualisointi (`Folium` ja `streamlit-folium`):** Pelkät leveys- ja pituuspiirit eivät ole sellaisenaan havainnollisia. Folium hyödyntää Leaflet.js-kirjastoa dynaamisten GIS-karttojen luomiseen Pythonilla, jolloin alusten sijainnit ja syväyksen perusteella arvioitu öljylasti näkyvät suoraan karttamerkeissä.
+* **Datan laskenta ja prosessointi (`Pandas`):** JSON-paikkatietovirran käsittely pelkillä Python-silmukoilla on hidasta. Pandas DataFrame mahdollistaa vektoroidut laskutoimitukset, joilla sijaintidata, laivojen staattiset tiedot sekä syväyksen ja kapasiteetin pohjalta tehtävä lastiarvio yhdistetään selkeästi.
+* **Historiatallennus (`sqlite3`):** Pelkkä karttanäkymä ei säilytä aiempaa tilaa. Pythonin sisäänrakennettu `sqlite3` tarjoaa kevyen paikallisen analytiikkatietokannan ilman erillistä tietokantapalvelinta, jolloin sataman tilannekuvat tallentuvat ja nykyistä tilannetta voidaan verrata historialliseen keskiarvoon.
